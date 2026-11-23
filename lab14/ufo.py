@@ -2,8 +2,8 @@ import pygame
 from dataclasses import dataclass
 
 WIDTH, HEIGHT = 800, 600
-SKY_COLOR = (0, 255, 255)
-SUN_COLOR = (255, 200, 0)
+SKY_COLOR = (0, 0, 40)
+SUN_COLOR = (220, 220, 220)
 SUN_POSITION = (WIDTH - 50, 50)
 SUN_RADIUS = 150
 GRASS_COLOR = (0, 128, 0)
@@ -38,14 +38,40 @@ class UFO:
         if self.x > WIDTH:
             self.x = -self.width
 
+@dataclass
+class cloud:
+    x = int 
+    y = int
+    width: int = 100
+    height: int = 30 
+    color: tuple = (255, 255, 255)
+
+    def draw(self):
+        pygame.draw.ellipse(
+            screen, self.color, (self.x, self.y, self.width, self.height))
+        pygame.draw.ellipse(
+            screen, self.color,
+            (self.x + self.width//3, self.y-self.height//2, self.width//1, self.height))
+        pygame.draw.ellipse(
+            screen, self.color,
+            (self.x + self.width//2, self.y-self.height//1, self.width, self.height))
+        
+
 ufos = [
     UFO(x=0, y=50),
-    UFO(x=200, y=100, speed=2, width=80, height=20),
+    UFO(x=300, y=60, color=(200, 200, 200)),
+    UFO(x=600, y=70), 
+    UFO(x=200, y=120, speed=2, width=80, height=15),
     UFO(x=400, y=150, color=(160, 160, 160), width=120, speed=0.5),
     UFO(x=600, y=200, speed=1.5),
-    UFO(color=(160, 160, 160), x=800, y=250)]
+    UFO(color=(160, 160, 160), x=800, y=250, speed=3.5),
+    UFO(color=(90, 90, 90), x=500, y=250, speed=3.5),
+    UFO(x=1000, y=400, width=600, height=40, speed=0.25, color=(50, 50, 50)),
+    UFO(x=1200, y=300, height=60, speed=1.5)]
 
-
+clouds = [
+    cloud()
+]
 
 def draw_scene():
     screen.fill(SKY_COLOR)
@@ -54,6 +80,8 @@ def draw_scene():
     for ufo in ufos:
         ufo.draw()
         ufo.move()
+    for cloud in clouds:
+        cloud.draw()
     clock.tick(240)
     pygame.display.flip()
 
