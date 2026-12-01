@@ -20,6 +20,7 @@ import pygame
 WIDTH, HEIGHT = 1024, 600
 GRASS_COLOR = (128, 255, 100)
 GRASS_HEIGHT = 100
+RUNWAY_HEIGHT = 60
 GRASS_TOP = HEIGHT - GRASS_HEIGHT
 GRASS_RECTANGLE = (0, GRASS_TOP, WIDTH, GRASS_HEIGHT)
 GROUND_LEVEL = HEIGHT - (GRASS_HEIGHT // 2)
@@ -139,12 +140,19 @@ plane = Plane(0, y=CRUISING_ALTITUDE)
 def draw_tree(x, y):
     pygame.draw.rect(screen, (139, 69, 19), (x-5, y-20, 10, 20))
     pygame.draw.polygon(screen, (0, 128, 0), [(x-30, y-20), (x+30, y-20), (x, y-100)])
+    pygame.draw.polygon(screen, (0, 128, 0), [(x-30, y-40), (x+30, y-40), (x, y-125)])
+    pygame.draw.polygon(screen, (0, 128, 0), [(x-30, y-60), (x+30, y-60), (x, y-125)])
 
 
 def draw_scene():
     if plane.state != "stopped":
         screen.blit(sky_image, (0, 0))
         pygame.draw.rect(screen, GRASS_COLOR, GRASS_RECTANGLE)
+        pygame.draw.rect(
+            screen,
+            (128, 128, 128),
+            (0, GROUND_LEVEL - RUNWAY_HEIGHT // 2, WIDTH, RUNWAY_HEIGHT),
+        )
         x = -plane.x
         while x < WIDTH:
             draw_tree(x, GRASS_TOP)

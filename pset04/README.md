@@ -6,12 +6,10 @@ This is where I will document my enhancements for this assignment.
 
 3: Added altitude
 
-4:
+4: Improved tree design into a pine tree
 
-5:
+5: Added a runway
 
-Added a runway with appropriate animations
-
-Made the trees prettier 
+Give the runway appropriate animations (yellow lines)
 
 Different tree designs that are randomized
