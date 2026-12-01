@@ -14,10 +14,10 @@ the user presses the down arrow key to start descending again.
 
 import math
 from dataclasses import dataclass
+import os
 import pygame
 
 WIDTH, HEIGHT = 1024, 600
-SKY = pygame.image.load(pset04/sky.png).convert()
 GRASS_COLOR = (128, 255, 100)
 GRASS_HEIGHT = 100
 GRASS_TOP = HEIGHT - GRASS_HEIGHT
@@ -31,6 +31,9 @@ pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Plane Landing")
 clock = pygame.time.Clock()
+font = pygame.font.Font(None, 36)
+sky_image = pygame.image.load(os.path.join(os.path.dirname(__file__), "sky.png")).convert()
+sky_image = pygame.transform.scale(sky_image, (WIDTH, HEIGHT))
 
 
 @dataclass
@@ -140,7 +143,7 @@ def draw_tree(x, y):
 
 def draw_scene():
     if plane.state != "stopped":
-        screen.fill(SKY)
+        screen.blit(sky_image, (0, 0))
         pygame.draw.rect(screen, GRASS_COLOR, GRASS_RECTANGLE)
         x = -plane.x
         while x < WIDTH:
@@ -148,6 +151,11 @@ def draw_scene():
             x += TREE_SPACING
         plane.draw()
         plane.move()
+        speed_text = font.render(f"Speed: {plane.speed:.1f}", True, (0, 0, 0))
+        screen.blit(speed_text, (10, 10))
+        altitude = GROUND_LEVEL - plane.y
+        altitude_text = font.render(f"Altitude: {altitude:.1f}", True, (0, 0, 0))
+        screen.blit(altitude_text, (10, 46))
     clock.tick(60)
     pygame.display.flip()
 
