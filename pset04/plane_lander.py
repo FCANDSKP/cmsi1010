@@ -17,7 +17,7 @@ from dataclasses import dataclass
 import pygame
 
 WIDTH, HEIGHT = 1024, 600
-SKY_COLOR = (135, 240, 255)
+SKY = pygame.image.load(pset04/sky.png).convert()
 GRASS_COLOR = (128, 255, 100)
 GRASS_HEIGHT = 100
 GRASS_TOP = HEIGHT - GRASS_HEIGHT
@@ -140,7 +140,7 @@ def draw_tree(x, y):
 
 def draw_scene():
     if plane.state != "stopped":
-        screen.fill(SKY_COLOR)
+        screen.fill(SKY)
         pygame.draw.rect(screen, GRASS_COLOR, GRASS_RECTANGLE)
         x = -plane.x
         while x < WIDTH:
