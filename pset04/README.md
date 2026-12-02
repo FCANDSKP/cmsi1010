@@ -8,4 +8,4 @@ This is where I will document my enhancements for this assignment.
 
 4: Improved tree design into a pine tree
 
-5: Added a runway
+5: Added a grey block to represent a runway
