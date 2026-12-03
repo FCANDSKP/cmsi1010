@@ -6,6 +6,8 @@ This is where I will document my enhancements for this assignment.
 
 3: Added altitude
 
-4: Improved tree design into a pine tree
+4: Improved tree design into a pine tree, making them darker
 
 5: Added a grey block to represent a runway
+
+6: Changed the color of the grass to be more in line with the adjusted colors of the pine trees
