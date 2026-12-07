@@ -41,7 +41,7 @@ templates = [
     }, 
 ]
 
-yes_answers = {"yes", "si", "oui" "yup", "bet", "yep", "Y"}
+yes_answers = {"yes", "si", "oui", "yup", "bet", "yep", "Y"}
 
 import random
 import re
