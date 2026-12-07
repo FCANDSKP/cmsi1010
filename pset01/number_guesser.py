@@ -24,3 +24,6 @@ while True:
     elif int(guess) == current_random_number:
         print("Congratulations! You guessed the number!")
         print(f"It took {count_of_attempts} attempts to guess the number.")
+        print("Another number has been generated. Try guessing again or type 'bye' or 'exit' to quit the program")
+        current_random_number = random.choice(random_number)
+        count_of_attempts = 0
