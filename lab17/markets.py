@@ -5,12 +5,6 @@ import matplotlib.pyplot as plt
 with open('farmers_markets.csv', 'r') as file:
     markets = [row for row in csv.DictReader(file)]
 
-def california_market_names():
-    return [m['MarketName'] for m in markets if m['State'] == 'California']
-
-def alaska_market_names():
-    return [m['MarketName'] for m in markets if m['State'] == 'Alaska']
-
 def market_names_in_state(state):
     return [m['MarketName'] for m in markets if m['State'] == state]
 
