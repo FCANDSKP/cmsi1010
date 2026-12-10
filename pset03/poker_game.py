@@ -1,4 +1,4 @@
-from cards import Card, deal, poker_classification
+from cards import deal, poker_classification
 
 while True:
     response = input("Enter the number of players (2-10): ").strip().lower()
@@ -21,5 +21,3 @@ while True:
         cards = " ".join(str(card) for card in hand)
         classification = poker_classification(hand)
         print(f"{cards} is a {classification}")
-    
-    
