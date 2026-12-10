@@ -19,22 +19,28 @@ def random_hint(country):
         case "distance":
             los_angeles = (34.0522, -118.2437)
             from_LA = haversine(los_angeles, country["coordinates"], unit="km")
-            hint = "approximately " + str(from_LA) + " km from Los Angeles"
+            hint = "approximately " + str(round(from_LA)) + " km from Los Angeles"
     return "Carmen is in a country " + hint
 
 current_country_name = random_country_name()
+correct_guesses = 0
+incorrect_guesses = 0
 while True:
     country = countries[current_country_name]
     print("Guess where Carmen is, or say 'hint' or 'exit'.")
     guess = input("Where are you going to look? ").strip().lower()
     if guess == current_country_name:
+        correct_guesses += 1
         print("She was here, but you missed her by one hour!")
         current_country_name = random_country_name()
     elif guess == "hint":
         print(random_hint(country))
     elif guess == "exit":
         print("Thank you for playing!")
+        print("Correct guesses:", correct_guesses)
+        print("Incorrect guesses:", incorrect_guesses)
         break
     else:
+        incorrect_guesses += 1
         print("Oh no, she’s not here!")
 
