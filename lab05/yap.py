@@ -6,14 +6,16 @@ words = {
     "adjective": ["small", "great", "fuzzy", "funny", "light"],
     "preposition": ["through", "over", "under", "beyond", "across"],
     "adverb": ["barely", "mostly", "easily", "already", "just"],
-    "color": ["pink", "blue", "mauve", "red", "transparent"]
+    "color": ["pink", "blue", "mauve", "red", "transparent"],
+    "animal": ["dog", "cat", "cow", "pig", "sheep"]
 }
 
 template = """
     Yesterday the color noun
     verb preposition the coach’s
     adjective color noun that was
-    adverb adjective before
+    adverb adjective before.
+    A animal wrote this sentence 
     """
 
 
