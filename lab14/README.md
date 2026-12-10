@@ -8,4 +8,4 @@ To make the UFO's we need to make them as a class since they are complicated sha
 
 For the animation, we need to draw our UFO's in slightly different places in successive frames. We change the code a little in order to be able to add different speed values to each UFO. Then, we need to control our framerate to make it less choppy. 
 
-Challenges: 1, 2, 3
+Challenges: 1, 2, 3, attempted 4
