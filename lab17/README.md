@@ -17,3 +17,5 @@ We use matplotlib to create a histogram, giving us a visual when running the cod
 We take advantage of the third party library "Pandas" to make working with structured data easier. This needs to be "pip install"ed
 
 The object we got from reading in the CSV file is a data frame—a powerful data structure for working with tabular data—and that the .value_counts() method is a convenient way to get the frequency of unique values in a column and can be directly sent to Matplotlib via its .plot() method.
+
+Challenges: 2

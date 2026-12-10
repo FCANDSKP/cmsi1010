@@ -28,6 +28,29 @@ def markets_with_you_tube_west_of_100():
 def market_counts_by_state():
     return dict(Counter(m['State'] for m in markets))
 
+def markets_selling_product(product):
+    column = product.strip().title()
+    if not markets or column not in markets[0]:
+        return []
+    return [m for m in markets if m[column] == 'Y']
+
+def markets_in_state_selling_product(state, product):
+    column = product.strip().title()
+    if not markets or column not in markets[0]:
+        return []
+    return [
+        m for m in markets
+        if m['State'].casefold() == state.casefold() and m[column] == 'Y'
+    ]
+
+def markets_accepting_credit():
+    return [m for m in markets if m['Credit'] == 'Y']
+
+def market_counts_by_city(state):
+    return dict(Counter(
+        m['city'] for m in markets if m['State'].casefold() == state.casefold()
+    ))
+
 def plot_market_histogram():
     state_counts = market_counts_by_state()
     plt.bar(state_counts.keys(), state_counts.values())
