@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Python cache directories
+__pycache__/
+lab06/__pycache__/
+pset02/__pycache__/
