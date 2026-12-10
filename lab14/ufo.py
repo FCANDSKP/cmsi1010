@@ -40,8 +40,8 @@ class UFO:
 
 @dataclass
 class cloud:
-    x = int 
-    y = int
+    x: int = 100
+    y: int = 100
     width: int = 100
     height: int = 30 
     color: tuple = (255, 255, 255)
