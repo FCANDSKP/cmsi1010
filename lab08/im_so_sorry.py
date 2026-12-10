@@ -14,6 +14,18 @@ print(sum_of_digits(1234))
 print(sum_of_digits(1588))
 print(sum_of_digits(-48729))
 
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))
+
+def is_palindrome(s):
+    return (True) if s[:]==s[::-1] else (False)
+
+print(is_palindrome("tacocat"))
+
 def print_count_down(n):
     if n == 0:
         print("BOOM")
@@ -21,4 +33,4 @@ def print_count_down(n):
         print (n) 
         print_count_down(n-1)
 
-print_count_down(10)
+print(print_count_down(10))
