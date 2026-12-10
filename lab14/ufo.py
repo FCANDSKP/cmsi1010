@@ -77,11 +77,11 @@ def draw_scene():
     screen.fill(SKY_COLOR)
     pygame.draw.circle(screen, SUN_COLOR, SUN_POSITION, SUN_RADIUS)
     pygame.draw.rect(screen, GRASS_COLOR, GRASS_RECTANGLE)
+    for cloud in clouds:
+        cloud.draw()
     for ufo in ufos:
         ufo.draw()
         ufo.move()
-    for cloud in clouds:
-        cloud.draw()
     clock.tick(240)
     pygame.display.flip()
 
