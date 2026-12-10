@@ -61,6 +61,9 @@ class Zombie(Agent):
     speed: int = 2
     color: tuple = (80, 255, 0)
 
+    def increase_speed(self):
+        self.speed += 0.002
+
 player = Player()
 zombies = [
     Zombie(x=20, y=20, speed=1.8),

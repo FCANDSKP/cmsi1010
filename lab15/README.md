@@ -11,3 +11,5 @@ draw(), move()          <-- behavior
 Because of this, we make a class called agents so we can define the similartiies between players and zombies. 
 
 Agent is a supertype. Player and Zombie are its subtypes. All the supertypes attributes and methods are inherited by the subtypes.
+
+Challenges: 3
