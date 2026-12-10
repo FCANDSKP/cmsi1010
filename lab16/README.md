@@ -13,3 +13,5 @@ To calculate the distance we create the list of intervals by using a loop. For a
 Using Matplotlib we can create a visual representation of the race by plotting the trajectories of the pods over time. 
 
 For the extra practice I do some vibecoding and have a valuable discussion about the use cases and the importance of an understanding of whats going on in the code (or at least finding a way to figure out whats going on) and to constantly clarify on what you want until you get a satisfactory product. 
+
+Challenges: 1, 2, 3, extra
